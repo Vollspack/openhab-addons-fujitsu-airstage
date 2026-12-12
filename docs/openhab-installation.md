@@ -1,6 +1,6 @@
-# openHAB 5.1.4 Installation and Configuration
+# openHAB 5.2.5 Installation and Configuration
 
-This guide installs the Fujitsu Airstage binding for openHAB 5.1.4.
+This guide installs the Fujitsu Airstage binding for openHAB 5.2.5.
 
 ## Build Prerequisites
 
@@ -12,16 +12,19 @@ Build on a machine with:
 
 ## Build
 
+For the fully verified 5.2.5 build procedure and validation results, see
+[openHAB 5.2.5 compatibility notes](openhab-5.2.5.md).
+
 Standalone Maven builds can fail because the openHAB add-on parent POM is not published like a normal library dependency. The verified build path is to build the binding inside a matching `openhab-addons` 5.1.4 checkout.
 
 From the repository root:
 
 ```sh
-git clone --depth 1 --branch 5.1.4 https://github.com/openhab/openhab-addons.git /tmp/openhab-addons-5.1.4
-cp -a bundles/org.openhab.binding.fujitsuairstage /tmp/openhab-addons-5.1.4/bundles/
+git clone --depth 1 --branch 5.2.5 https://github.com/openhab/openhab-addons.git /tmp/openhab-addons-5.2.5
+cp -a bundles/org.openhab.binding.fujitsuairstage /tmp/openhab-addons-5.2.5/bundles/
 ```
 
-Add this module to `/tmp/openhab-addons-5.1.4/bundles/pom.xml`:
+Add this module to `/tmp/openhab-addons-5.2.5/bundles/pom.xml`:
 
 ```xml
 <module>org.openhab.binding.fujitsuairstage</module>
@@ -30,9 +33,10 @@ Add this module to `/tmp/openhab-addons-5.1.4/bundles/pom.xml`:
 Then build:
 
 ```sh
-cd /tmp/openhab-addons-5.1.4
+cd /tmp/openhab-addons-5.2.5
 JAVA_HOME=/path/to/jdk-21 PATH=/path/to/maven/bin:/path/to/jdk-21/bin:$PATH \
-  mvn -pl :org.openhab.binding.fujitsuairstage -am package -Dspotless.check.skip=true -DskipChecks
+  mvn -B -pl bundles/org.openhab.binding.fujitsuairstage spotless:apply
+  mvn -B -pl bundles/org.openhab.binding.fujitsuairstage -am verify
 ```
 
 The generated JAR is written to `bundles/org.openhab.binding.fujitsuairstage/target/` inside the `openhab-addons` checkout.

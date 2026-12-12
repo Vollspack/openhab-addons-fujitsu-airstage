@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.2 - 2026-12-12
+
+### Changed
+
+- Update the compatibility target from openHAB 5.1.4 to openHAB 5.2.5.
+- Align the Maven parent and Karaf feature repository with the 5.2.5 add-ons reactor.
+- Keep device protocol behavior and existing Thing/channel IDs unchanged.
+
+### Validation
+
+- Built and verified against the official openHAB Add-ons 5.2.5 tag.
+- Verified in an isolated runtime with a synthetic HTTP device; see the 5.2.5 build notes.
+- No physical-device command was part of this compatibility build.
+
 ## 1.0.1 - 2026-06-19
 
 ### Fixed

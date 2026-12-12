@@ -4,7 +4,10 @@ Use at your own risk. This project, including source code, binary JAR files, doc
 
 # Inoffical Fujitsu Airstage AddOn for OpenHAB
 
-Local openHAB 5.1.4 binding and API notes for Fujitsu Airstage WLAN modules.
+openHAB 5.2.5-compatible binding and API notes for Fujitsu Airstage WLAN modules.
+
+Build and runtime validation for 5.2.5: [upgrade notes](docs/openhab-5.2.5.md).
+The earlier 5.1.4-compatible version is available as release `1.0.1`.
 
 ## Quick Start
 

@@ -82,7 +82,7 @@ The write endpoint returned `write_res=ack` and `result=OK` during testing.
 | `iu_err_code` | read | Error code | Seen value `0` |
 | `iu_demand` | read | Demand control | Seen value `0` |
 | `iu_fltr_sign_reset` | read/write | Filter sign reset | Seen value `65535`, likely unavailable |
-| `iu_indoor_tmp` | read | Indoor temperature | Encoded as Celsius offset by 5000, e.g. `7625` = 26.25 C |
+| `iu_indoor_tmp` | read | Indoor temperature | Encoded as Celsius offset by 5000, for example, `7000` = 20 C (arithmetic example only) |
 | `iu_outdoor_tmp` | read | Outdoor temperature | Encoded as Celsius offset by 5000, e.g. `6700` = 17.0 C |
 | `ou_outdoor_tmp` | read | Outdoor temperature alias observed on some devices | Centi-degrees Celsius when populated, but may return empty |
 
@@ -101,9 +101,9 @@ raw = celsius * 10
 celsius = (raw - 5000) / 100
 ```
 
-For `7625`, this gives `26.25 C`.
+For example only, `7000` converts to `20 C`; this is an arithmetic example, not a device reading.
 
-`ou_outdoor_tmp` exists but can return an empty string. When populated, observed values are centi-degrees Celsius without the 5000 offset and match the Airstage app outdoor temperature more closely than `iu_outdoor_tmp`. The binding should prefer `ou_outdoor_tmp`, fall back to `iu_outdoor_tmp`, and publish `UNDEF` when both are empty or unsupported.
+`ou_outdoor_tmp` exists but can return an empty string. When populated, values are centi-degrees Celsius without the 5000 offset. The binding should prefer `ou_outdoor_tmp`, fall back to `iu_outdoor_tmp`, and publish `UNDEF` when both are empty or unsupported.
 
 The module rejects combined `GetParam` lists with more than 20 parameters, returning `{"result":"NG","error":"0002"}`. Keep the polling request at 20 parameters or fewer.
 
