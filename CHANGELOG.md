@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.3 - 2026-12-27
+
+### Changed
+
+- Update the compatibility target to openHAB 5.3.0 and migrate the HTTP client to Jetty 12.
+- Keep the local device protocol, Thing and channel IDs, polling, and command behavior unchanged.
+- Correct the build and installation guide for the 5.3.0 add-ons reactor.
+
+### Validation
+
+- `mvn -pl bundles/org.openhab.binding.fujitsuairstage -am spotless:apply verify` passed against the official openHAB Add-ons 5.3.0 source tag.
+- The module has no JUnit tests. Reactor checks, XML validation, and Karaf feature verification passed; static analysis reported two null-annotation warnings.
+
 ## 1.0.2 - 2026-12-12
 
 ### Changed

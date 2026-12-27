@@ -4,7 +4,7 @@ This guide is for users who want to install the prebuilt JAR and add their Fujit
 
 ## Requirements
 
-- openHAB `5.1.4`.
+- openHAB `5.3.0`.
 - Java `21`, as required by openHAB 5.
 - The Fujitsu Airstage WLAN module must be reachable from the openHAB host on the same local IPv4 network.
 - Shell access to the openHAB host or another way to copy files into the openHAB `addons` directory.
@@ -14,13 +14,13 @@ This guide is for users who want to install the prebuilt JAR and add their Fujit
 Download the release asset:
 
 ```text
-org.openhab.binding.fujitsuairstage-5.1.4.jar
+org.openhab.binding.fujitsuairstage-5.3.0.jar
 ```
 
 From the GitHub release page:
 
 ```text
-https://github.com/Vollspack/openhab-addons-fujitsu-airstage/releases/tag/1.0.0
+https://github.com/Vollspack/openhab-addons-fujitsu-airstage/releases/tag/1.0.3
 ```
 
 ## 2. Copy the JAR into openHAB
@@ -34,9 +34,9 @@ On a package-based openHAB installation, copy the JAR to:
 Example:
 
 ```sh
-sudo cp org.openhab.binding.fujitsuairstage-5.1.4.jar /usr/share/openhab/addons/
-sudo chown openhab:openhab /usr/share/openhab/addons/org.openhab.binding.fujitsuairstage-5.1.4.jar
-sudo chmod 0644 /usr/share/openhab/addons/org.openhab.binding.fujitsuairstage-5.1.4.jar
+sudo cp org.openhab.binding.fujitsuairstage-5.3.0.jar /usr/share/openhab/addons/
+sudo chown openhab:openhab /usr/share/openhab/addons/org.openhab.binding.fujitsuairstage-5.3.0.jar
+sudo chmod 0644 /usr/share/openhab/addons/org.openhab.binding.fujitsuairstage-5.3.0.jar
 ```
 
 For Docker installations, copy or mount the JAR into the container's `/openhab/addons` directory.

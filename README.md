@@ -2,12 +2,12 @@ Disclaimer: This project is independent and not affiliated with, authorized, or 
 
 Use at your own risk. This project, including source code, binary JAR files, documentation, and installation instructions, is provided "as is" without warranty of any kind. You are solely responsible for verifying that it is suitable and safe for your installation.
 
-# Inoffical Fujitsu Airstage AddOn for OpenHAB
+# Unofficial Fujitsu Airstage Add-on for openHAB
 
-openHAB 5.2.5-compatible binding and API notes for Fujitsu Airstage WLAN modules.
+openHAB 5.3.0-compatible binding and API notes for Fujitsu Airstage WLAN modules.
 
-Build and runtime validation for 5.2.5: [upgrade notes](docs/openhab-5.2.5.md).
-The earlier 5.1.4-compatible version is available as release `1.0.1`.
+Build validation for 5.3.0: [upgrade notes](docs/openhab-5.3.0.md).
+The 5.2.5-compatible version remains available as release `1.0.2`.
 
 ## Quick Start
 
@@ -28,7 +28,7 @@ The local API does not require cloud credentials. The `device_id` is the MAC add
 
 - [docs/api-notes.md](docs/api-notes.md): verified local REST API behavior.
 - [docs/quick-jar-installation.md](docs/quick-jar-installation.md): short guide for installing the prebuilt JAR and adding a Thing through autodiscovery.
-- [docs/openhab-installation.md](docs/openhab-installation.md): build, installation, and configuration guide for openHAB 5.1.4.
+- [docs/openhab-installation.md](docs/openhab-installation.md): build, installation, and configuration guide for openHAB 5.3.0.
 - [bundles/org.openhab.binding.fujitsuairstage](bundles/org.openhab.binding.fujitsuairstage): openHAB binding source.
 
 ## Current Binding Scope

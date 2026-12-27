@@ -1,6 +1,7 @@
-# openHAB 5.2.5 Installation and Configuration
+# openHAB 5.3.0 Installation and Configuration
 
-This guide installs the Fujitsu Airstage binding for openHAB 5.2.5.
+This guide installs the Fujitsu Airstage binding for openHAB 5.3.0.
+The build validation is recorded in [the 5.3.0 notes](openhab-5.3.0.md).
 
 ## Build Prerequisites
 
@@ -12,19 +13,16 @@ Build on a machine with:
 
 ## Build
 
-For the fully verified 5.2.5 build procedure and validation results, see
-[openHAB 5.2.5 compatibility notes](openhab-5.2.5.md).
-
-Standalone Maven builds can fail because the openHAB add-on parent POM is not published like a normal library dependency. The verified build path is to build the binding inside a matching `openhab-addons` 5.1.4 checkout.
+Standalone Maven builds can fail because the openHAB add-on parent POM is not published like a normal library dependency. The verified build path is to build the binding inside a matching `openhab-addons` 5.3.0 checkout.
 
 From the repository root:
 
 ```sh
-git clone --depth 1 --branch 5.2.5 https://github.com/openhab/openhab-addons.git /tmp/openhab-addons-5.2.5
-cp -a bundles/org.openhab.binding.fujitsuairstage /tmp/openhab-addons-5.2.5/bundles/
+git clone --depth 1 --branch 5.3.0 https://github.com/openhab/openhab-addons.git /tmp/openhab-addons-5.3.0
+cp -a bundles/org.openhab.binding.fujitsuairstage /tmp/openhab-addons-5.3.0/bundles/
 ```
 
-Add this module to `/tmp/openhab-addons-5.2.5/bundles/pom.xml`:
+Add this module to `/tmp/openhab-addons-5.3.0/bundles/pom.xml`:
 
 ```xml
 <module>org.openhab.binding.fujitsuairstage</module>
@@ -33,10 +31,9 @@ Add this module to `/tmp/openhab-addons-5.2.5/bundles/pom.xml`:
 Then build:
 
 ```sh
-cd /tmp/openhab-addons-5.2.5
+cd /tmp/openhab-addons-5.3.0
 JAVA_HOME=/path/to/jdk-21 PATH=/path/to/maven/bin:/path/to/jdk-21/bin:$PATH \
-  mvn -B -pl bundles/org.openhab.binding.fujitsuairstage spotless:apply
-  mvn -B -pl bundles/org.openhab.binding.fujitsuairstage -am verify
+  mvn -pl bundles/org.openhab.binding.fujitsuairstage -am spotless:check verify
 ```
 
 The generated JAR is written to `bundles/org.openhab.binding.fujitsuairstage/target/` inside the `openhab-addons` checkout.
@@ -46,7 +43,7 @@ The generated JAR is written to `bundles/org.openhab.binding.fujitsuairstage/tar
 Copy the built JAR into the openHAB add-ons directory:
 
 ```sh
-sudo cp /path/to/org.openhab.binding.fujitsuairstage-5.1.4.jar /usr/share/openhab/addons/
+sudo cp /path/to/org.openhab.binding.fujitsuairstage-5.3.0.jar /usr/share/openhab/addons/
 sudo systemctl restart openhab
 ```
 

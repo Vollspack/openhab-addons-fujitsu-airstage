@@ -18,9 +18,9 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
+import org.eclipse.jetty.client.ContentResponse;
 import org.eclipse.jetty.client.HttpClient;
-import org.eclipse.jetty.client.api.ContentResponse;
-import org.eclipse.jetty.client.util.StringContentProvider;
+import org.eclipse.jetty.client.StringRequestContent;
 import org.eclipse.jetty.http.HttpHeader;
 import org.eclipse.jetty.http.HttpMethod;
 import org.eclipse.jetty.http.HttpStatus;
@@ -86,8 +86,9 @@ public class FujitsuAirstageApiClient {
     private JsonObject post(String path, JsonObject request)
             throws InterruptedException, TimeoutException, ExecutionException, AirstageApiException {
         ContentResponse response = httpClient.newRequest(baseUrl + path).method(HttpMethod.POST)
-                .header(HttpHeader.CONTENT_TYPE, "text/plain")
-                .content(new StringContentProvider(gson.toJson(request)), "text/plain")
+                .headers(headers -> headers.put(HttpHeader.CONTENT_TYPE, "text/plain"))
+                .body(new StringRequestContent("text/plain", gson.toJson(request),
+                        java.nio.charset.StandardCharsets.UTF_8))
                 .timeout(timeout, java.util.concurrent.TimeUnit.MILLISECONDS).send();
         if (response.getStatus() != HttpStatus.OK_200) {
             throw new AirstageApiException("HTTP status " + response.getStatus());
