@@ -1,13 +1,27 @@
+# Inoffical Fujitsu Airstage AddOn for OpenHAB
+
+## GitHub publication
+
+Before each public release, maintainers must complete a thorough publication
+data, security, privacy, and legal review. Do not publish local configuration,
+credentials, private network details, or personal data.
+
+This project is licensed under the **Eclipse Public License 2.0 (EPL-2.0)**;
+see [LICENSE](LICENSE). The source, tests, and documentation are developed with
+AI assistance and require independent review before use.
+
+See [Privacy and data flows](PRIVACY.md) and the [security policy](SECURITY.md)
+before configuring real devices or reporting a vulnerability.
+
 Disclaimer: This project is independent and not affiliated with, authorized, or endorsed by Fujitsu. All product and company names are trademarks™ or registered® trademarks of their respective holders. Use of them does not imply any affiliation with or endorsement by them.
 
 Use at your own risk. This project, including source code, binary JAR files, documentation, and installation instructions, is provided "as is" without warranty of any kind. You are solely responsible for verifying that it is suitable and safe for your installation.
 
-# Unofficial Fujitsu Airstage Add-on for openHAB
+Local openHAB 5.3.0 binding and API notes for Fujitsu Airstage WLAN modules.
 
-openHAB 5.3.0-compatible binding and API notes for Fujitsu Airstage WLAN modules.
-
-Build validation for 5.3.0: [upgrade notes](docs/openhab-5.3.0.md).
-The 5.2.5-compatible version remains available as release `1.0.2`.
+Build and runtime validation for 5.3.0: [upgrade notes](docs/openhab-5.3.0.md).
+Production remains on 5.2.5 until the replacement SD card is installed.
+The previous 5.1.4 source remains at commit `9252adc`.
 
 ## Quick Start
 
